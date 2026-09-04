@@ -1,0 +1,67 @@
+.root {
+  --rb-font-size: 0.875rem;
+  --rb-link: #1976d2;
+  --rb-link-hover: #115293;
+  --rb-label: rgba(0, 0, 0, 0.72);
+  --rb-current: rgba(0, 0, 0, 0.87);
+  --rb-separator: rgba(0, 0, 0, 0.26);
+  --rb-gap: 8px;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.root[data-breadcrumb-overflow="true"] .list {
+  flex-shrink: 1;
+  max-width: 100%;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex-shrink: 0;
+  font-size: var(--rb-font-size);
+  color: var(--rb-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item[data-breadcrumb-clip="true"] {
+  flex-shrink: 1;
+  min-width: 2ch;
+}
+
+.item[aria-current="page"] {
+  color: var(--rb-current);
+}
+
+.item a {
+  color: var(--rb-link);
+  text-decoration: none;
+}
+
+.item a:hover {
+  color: var(--rb-link-hover);
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0 var(--rb-gap);
+  color: var(--rb-separator);
+  font-size: var(--rb-font-size);
+}
